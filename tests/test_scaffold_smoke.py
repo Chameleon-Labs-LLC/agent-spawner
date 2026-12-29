@@ -45,7 +45,7 @@ class ScaffoldSmokeTest(unittest.TestCase):
             py_compile.compile(str(f), doraise=True)
 
         # Static import check: only assert channel-adapter imports for adapters
-        # that were scaffolded; core imports (exfil, telemetry) must always
+        # that were scaffolded; the core import (exfil) must always
         # resolve in any bundle that contains local/agent.py.
         agent = out / "local" / "agent.py"
         if agent.exists():
@@ -65,7 +65,6 @@ class ScaffoldSmokeTest(unittest.TestCase):
             out = Path(tmp) / "smoketest"
             scaffold(out, type_="local", channels="none")
             self.check_bundle(out)
-            self.assertTrue((out / "channels" / "telemetry.py").exists())
             self.assertTrue((out / "channels" / "exfil.py").exists())
 
     def test_local_with_channels(self):
@@ -84,4 +83,4 @@ class ScaffoldSmokeTest(unittest.TestCase):
                 extra=["--delegate-to", "peer", "--delegate-url", "https://example.com/api"],
             )
             self.check_bundle(out)
-            self.assertTrue((out / "channels" / "telemetry.py").exists())
+            self.assertTrue((out / "channels" / "exfil.py").exists())
